@@ -1,0 +1,19 @@
+version: "3"
+
+services:
+  node-app:
+    build: ./app
+    container_name: node-app
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-server
+
+    ports:
+      - "1234:1234"
+
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+
+    depends_on:
+      - node-app
